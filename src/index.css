@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    background-color: #F0F7FF;
+    color: #0D1F35;
+    -webkit-font-smoothing: antialiased;
+  }
+  #root {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #1D6FBD 0%, #3FA3E8 50%, #3ECFB2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-mesh {
+    background-color: #F0F7FF;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(63,163,232,0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(62,207,178,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 20%, rgba(255,211,78,0.10) 0%, transparent 40%);
+  }
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(29,111,189,0.15);
+  }
+  .btn-bounce:hover {
+    animation: btnBounce 0.4s ease;
+  }
+  @keyframes btnBounce {
+    0%, 100% { transform: scale(1); }
+    40% { transform: scale(1.06); }
+    70% { transform: scale(0.97); }
+  }
+}
